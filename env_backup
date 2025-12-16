@@ -1,0 +1,85 @@
+ --- YOLO Model and Video Paths ---
+MODEL_PATH="models/best.pt"
+VIDEO_PATH="rtsp://admin:admin%404321@112.133.239.18:554/cam/realmonitor?channel=1&subtype=0"    #"demo-video.mov"
+
+# --- Detection and ROI Configuration ---
+CONFIDENCE_THRESHOLD="0.25"
+TARGET_CLASS_NAME="Baggage" # Case-sensitive, must match model's class name
+
+# ROI_BOX format: "x1,y1,x2,y2" (e.g., "830,150,1230,550" for right side of 1280px wide video)
+# Adjust these coordinates based on your video resolution and desired ROI location.
+# Example for right side of a 1280px wide video:
+
+#ROI_X1="1450" ## 1450 is the X1 coordinate for the right side of a 1280px wide video
+#ROI_Y1="300"   ## Y1("300") always should be less than Y2
+#ROI_X2="1800"  ## 1800 X2 coordinate for the right side of the video
+#ROI_Y2="450"  ## Y2("450") always should be greater than Y1
+######
+RFID_TOPIC=bagcounting
+MQTT_PUB_TOPIC = "bagcounting/status"
+DIGITAL_ZOOM_FACTOR=5
+# ROI_1
+
+#ROI_1_NAME="Bay1"
+#ROI_1_X1="1800" #"150"
+#ROI_1_Y1="450" #"300"
+#ROI_1_X2="2200" #"400"
+#ROI_1_Y2="550"
+ROI_1_NAME="Bay13A"
+ROI_1_X1="1500" #"950"
+ROI_1_Y1="350" #400"
+ROI_1_X2="1950" #"1400"
+ROI_1_Y2="400" #"450"
+MAX_ROIS_TO_CHECK=1
+
+#ROI_1_NAME="Bay14"
+#ROI_1_X1="200"
+#ROI_1_Y1="200" #"400"
+#ROI_1_X2="550"
+#ROI_1_Y2="250" #"450"
+
+# ROI_2
+#ROI_2_NAME="Bay13A"
+#ROI_2_X1="1100" #"950"
+#ROI_2_Y1="200" #400"
+#ROI_2_X2="1550" #"1400"
+#ROI_2_Y2="250" #"450"
+
+# ROI_3
+#ROI_3_NAME="Bay13B"
+#ROI_3_X1="1600" # Example, adjust for your video, distinct from ROI_1
+#ROI_3_Y1="200" #"400"
+#ROI_3_X2="1950"
+#ROI_3_Y2="250" #"450"
+
+# --- MQTT Broker Configuration ---
+MQTT_BROKER_ADDRESS="117.242.184.12"  # Your MQTT broker's IP or hostname
+MQTT_BROKER_PORT="1883"         # Default MQTT port
+#MQTT_USERNAME="vender" #"edge_user"                # Your MQTT username (leave blank if no auth)
+#MQTT_PASSWORD="wAx!Lp2#qMT@9r" #"Edge123"               # Your MQTT password (leave blank if no auth)
+# Topic will be constructed like: f"edge_devices/{CLIENT_ID_PREFIX}/roi/{TARGET_CLASS_NAME}/passed_count"
+MQTT_CLIENT_ID_PREFIX="cam01test" # A prefix for your unique client ID
+MQTT_BASE_TOPIC="bagcounting"            # Base topic for organization
+
+# --- Output Configuration ---
+SAVE_OUTPUT_VIDEO="False" # "True" or "False"
+SHOW_DISPLAY="False"       # "True" or "False"
+OUTPUT_VIDEO_FILENAME_PREFIX="output_video" # Filename prefix if saving
+OUTPUT_VIDEO_FPS="10"
+OUTPUT_VIDEO_FILENAME_PREFIX="processed_rtsp_stream"
+
+INFERENCE_IMG_SIZE="320" # Inference image size (e.g., 320, 416, 640). Smaller is faster.
+FRAME_PROCESSING_INTERVAL="2" # Process 1 out of every N frames (1=all, 2=every other, etc.)
+
+VEHICLE_NO="OD02AB1234" # Example vehicle number, replace with actual logic to extract from ANPR
+#ROI_NAME="Right Side" # Name for the ROI, can be used in MQTT topic
+
+# --- Logging Configuration ---
+LOG_LEVEL="INFO" # DEBUG, INFO, WARNING, ERROR, CRITICAL
+ENABLE_CONSOLE_LOGGING="True"
+ENABLE_FILE_LOGGING="True" # NEW: Enable file logging
+LOG_FILE_PATH="logs/baggage_count_processor.log" # NEW: Path to the log file
+ENABLE_LOGSTASH_LOGGING="False" # Set to False if not using Logstash for now
+LOGSTASH_HOST="localhost"
+LOGSTASH_PORT="5959"
+# LOGSTASH_DATABASE_PATH="logstash_buffer.db"
