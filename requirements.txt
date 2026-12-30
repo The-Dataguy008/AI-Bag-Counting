@@ -1,0 +1,17 @@
+ultralytics
+lap
+opencv-python
+numpy
+paho-mqtt>=2.0
+python-dotenv
+python-json-logger
+fastapi
+uvicorn
+requests
+
+# two_service/ only
+flask
+Pillow
+
+# optional: only if ENABLE_LOGSTASH_LOGGING=True
+# python-logstash-async
